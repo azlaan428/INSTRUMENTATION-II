@@ -1,0 +1,32 @@
+{
+  "case_id": "case_003",
+  "diagnosis": "Hemolytic anemia",
+  "patient_profile": {
+    "name": "Patient C",
+    "age": 27,
+    "gender": "female"
+  },
+  "presenting_symptoms": [
+    "fatigue for the past two weeks",
+    "shortness of breath on exertion",
+    "yellowish tint to the skin and eyes",
+    "dark-colored urine"
+  ],
+  "hidden_findings": {
+    "haematology": {
+      "principle": "impedance",
+      "finding": "low red blood cell count, normal to slightly large cell size"
+    },
+    "spectrophotometer": {
+      "principle": "beer-lambert",
+      "finding": "elevated bilirubin absorbance, consistent with red cell breakdown"
+    },
+    "microscope": {
+      "principle": "magnification and cell morphology",
+      "finding": "fragmented and irregularly shaped red blood cells"
+    }
+  },
+  "red_herrings": [
+    "mild seasonal cold two weeks ago"
+  ]
+}

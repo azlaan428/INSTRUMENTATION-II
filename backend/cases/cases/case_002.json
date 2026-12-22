@@ -1,0 +1,32 @@
+{
+  "case_id": "case_002",
+  "diagnosis": "Polycythemia vera",
+  "patient_profile": {
+    "name": "Patient B",
+    "age": 58,
+    "gender": "male"
+  },
+  "presenting_symptoms": [
+    "persistent headaches",
+    "dizziness",
+    "unusually red/flushed complexion",
+    "itching after hot showers"
+  ],
+  "hidden_findings": {
+    "centrifuge": {
+      "principle": "packed cell volume via density separation",
+      "finding": "elevated hematocrit, red cell layer abnormally large proportion of total volume"
+    },
+    "haematology": {
+      "principle": "impedance",
+      "finding": "high red blood cell count, normal cell size"
+    },
+    "microscope": {
+      "principle": "magnification and cell morphology",
+      "finding": "densely packed red blood cells, normal shape and size"
+    }
+  },
+  "red_herrings": [
+    "patient recently started a new blood pressure medication"
+  ]
+}

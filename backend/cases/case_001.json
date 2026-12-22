@@ -1,0 +1,28 @@
+{
+  "case_id": "case_001",
+  "diagnosis": "Iron-deficiency anemia",
+  "patient_profile": {
+    "name": "Patient A",
+    "age": 34,
+    "gender": "female"
+  },
+  "presenting_symptoms": [
+    "fatigue for the past 3 weeks",
+    "shortness of breath on exertion",
+    "pale skin",
+    "occasional dizziness"
+  ],
+  "hidden_findings": {
+    "haematology": {
+      "principle": "impedance",
+      "finding": "low red blood cell count, microcytic cells"
+    },
+    "spectrophotometer": {
+      "principle": "beer-lambert",
+      "finding": "low haemoglobin concentration"
+    }
+  },
+  "red_herrings": [
+    "mild seasonal cold two weeks ago"
+  ]
+}
