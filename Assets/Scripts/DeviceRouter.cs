@@ -27,9 +27,14 @@ public class DeviceRouter : MonoBehaviour
     [SerializeField]
     private StationSpawn[] stationSpawns = new StationSpawn[]
     {
-        new StationSpawn { deviceSlug = "blood-analyzer", position = new Vector3(0f, 1f, 9f),  yaw = 0f   }, // -> haematology station
-        new StationSpawn { deviceSlug = "centrifuge",     position = new Vector3(0f, 1f, -9f), yaw = 180f },
-        new StationSpawn { deviceSlug = "spectro",        position = new Vector3(9f, 1f, 0f),  yaw = 90f  },
+        new StationSpawn { deviceSlug = "blood-analyzer",   position = new Vector3(0f, 1f, 9f),  yaw = 0f   }, // -> haematology station
+        new StationSpawn { deviceSlug = "centrifuge",       position = new Vector3(0f, 1f, -9f), yaw = 180f },
+        // Izma's device registry (src/data/devices.ts in med-tech-builder) uses
+        // "spectrophotometer" as the canonical slug and keeps "spectro" only as an
+        // old alias that her app resolves before it ever reaches this iframe -- so
+        // both are listed here in case either one shows up in the query string.
+        new StationSpawn { deviceSlug = "spectrophotometer", position = new Vector3(9f, 1f, 0f),  yaw = 90f  },
+        new StationSpawn { deviceSlug = "spectro",           position = new Vector3(9f, 1f, 0f),  yaw = 90f  },
     };
 
     void Start()
