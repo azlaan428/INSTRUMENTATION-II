@@ -10,7 +10,6 @@ using UnityEngine.UI;
 // Wire: questionInput, answerText, askButton.
 public class MentorClient : MonoBehaviour
 {
-    private const string BaseUrl = "http://127.0.0.1:8000";
 
     [SerializeField] private TMP_InputField questionInput;
     [SerializeField] private TMP_Text answerText;
@@ -35,6 +34,7 @@ public class MentorClient : MonoBehaviour
 
     private IEnumerator AskMentor(string question)
     {
+        yield return BackendConfig.Load();
         var body = new MentorRequest { question = question };
         using var req = Post("/mentor/ask", JsonUtility.ToJson(body));
         yield return req.SendWebRequest();
@@ -52,7 +52,7 @@ public class MentorClient : MonoBehaviour
 
     private UnityWebRequest Post(string path, string json)
     {
-        var req = new UnityWebRequest(BaseUrl + path, "POST");
+        var req = new UnityWebRequest(BackendConfig.BackendUrl + path, "POST");
         byte[] bodyRaw = Encoding.UTF8.GetBytes(json);
         req.uploadHandler = new UploadHandlerRaw(bodyRaw);
         req.downloadHandler = new DownloadHandlerBuffer();

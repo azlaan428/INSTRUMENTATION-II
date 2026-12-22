@@ -10,7 +10,6 @@ using UnityEngine.UI;
 // Wire: guessInput, resultText, submitButton.
 public class DiagnosisClient : MonoBehaviour
 {
-    private const string BaseUrl = "http://127.0.0.1:8000";
 
     [SerializeField] private TMP_InputField guessInput;
     [SerializeField] private TMP_Text resultText;
@@ -34,6 +33,7 @@ public class DiagnosisClient : MonoBehaviour
 
     private IEnumerator SubmitDiagnosis(string guess)
     {
+        yield return BackendConfig.Load();
         var body = new DiagnosisRequest { guess = guess };
         using var req = Post("/diagnosis/submit", JsonUtility.ToJson(body));
         yield return req.SendWebRequest();
@@ -51,7 +51,7 @@ public class DiagnosisClient : MonoBehaviour
 
     private UnityWebRequest Post(string path, string json)
     {
-        var req = new UnityWebRequest(BaseUrl + path, "POST");
+        var req = new UnityWebRequest(BackendConfig.BackendUrl + path, "POST");
         byte[] bodyRaw = Encoding.UTF8.GetBytes(json);
         req.uploadHandler = new UploadHandlerRaw(bodyRaw);
         req.downloadHandler = new DownloadHandlerBuffer();

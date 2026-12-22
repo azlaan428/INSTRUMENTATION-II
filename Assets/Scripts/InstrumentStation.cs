@@ -9,7 +9,6 @@ using UnityEngine.Networking;
 // Set "instrumentName" to whatever string the backend expects for that instrument.
 public class InstrumentStation : Interactable
 {
-    private const string BaseUrl = "http://127.0.0.1:8000";
     public string instrumentName;
 
     private static TMP_Text sharedResultText;
@@ -29,8 +28,9 @@ public class InstrumentStation : Interactable
 
     private IEnumerator UseInstrument()
     {
+        yield return BackendConfig.Load();
         var body = new InstrumentRequest { instrument = instrumentName };
-        using var req = new UnityWebRequest(BaseUrl + "/instrument/use", "POST");
+        using var req = new UnityWebRequest(BackendConfig.BackendUrl + "/instrument/use", "POST");
         byte[] bodyRaw = Encoding.UTF8.GetBytes(JsonUtility.ToJson(body));
         req.uploadHandler = new UploadHandlerRaw(bodyRaw);
         req.downloadHandler = new DownloadHandlerBuffer();

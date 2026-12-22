@@ -10,7 +10,6 @@ using UnityEngine.UI;
 // Wire: instrumentNameInput (what instrument to use), resultText (shows the result), useButton.
 public class InstrumentClient : MonoBehaviour
 {
-    private const string BaseUrl = "http://127.0.0.1:8000";
 
     [SerializeField] private TMP_InputField instrumentNameInput;
     [SerializeField] private TMP_Text resultText;
@@ -39,6 +38,7 @@ public class InstrumentClient : MonoBehaviour
 
     private IEnumerator UseInstrument(string instrumentName)
     {
+        yield return BackendConfig.Load();
         var body = new InstrumentRequest { instrument = instrumentName };
         using var req = Post("/instrument/use", JsonUtility.ToJson(body));
         yield return req.SendWebRequest();
@@ -57,7 +57,7 @@ public class InstrumentClient : MonoBehaviour
 
     private UnityWebRequest Post(string path, string json)
     {
-        var req = new UnityWebRequest(BaseUrl + path, "POST");
+        var req = new UnityWebRequest(BackendConfig.BackendUrl + path, "POST");
         byte[] bodyRaw = Encoding.UTF8.GetBytes(json);
         req.uploadHandler = new UploadHandlerRaw(bodyRaw);
         req.downloadHandler = new DownloadHandlerBuffer();

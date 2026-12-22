@@ -3951,6 +3951,7 @@ GameObject:
   - component: {fileID: 1607200786}
   - component: {fileID: 1607200785}
   - component: {fileID: 1607200784}
+  - component: {fileID: 1607200787}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -3976,6 +3977,28 @@ MonoBehaviour:
   playerCamera: {fileID: 330585546}
   mouseSensitivity: 2
   maxLookAngle: 85
+--- !u!114 &1607200787
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1607200783}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d107af14c7b4a85adb956c9d30bfd6a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  stationSpawns:
+  - deviceSlug: blood-analyzer
+    position: {x: 0, y: 1, z: 9}
+    yaw: 0
+  - deviceSlug: centrifuge
+    position: {x: 0, y: 1, z: -9}
+    yaw: 180
+  - deviceSlug: spectro
+    position: {x: 9, y: 1, z: 0}
+    yaw: 90
 --- !u!143 &1607200785
 CharacterController:
   m_ObjectHideFlags: 0

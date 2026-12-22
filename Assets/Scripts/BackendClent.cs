@@ -8,7 +8,6 @@ using UnityEngine.UI;
 
 public class BackendClient : MonoBehaviour
 {
-    private const string BaseUrl = "http://127.0.0.1:8000";
 
     [SerializeField] private TMP_InputField playerInput;
     [SerializeField] private TMP_Text patientResponseText;
@@ -34,6 +33,7 @@ public class BackendClient : MonoBehaviour
 
     private IEnumerator StartCase()
     {
+        yield return BackendConfig.Load();
         var startReq = new StartCaseRequest { case_path = "cases/case_001.json" };
         using var req = Post("/start_case", JsonUtility.ToJson(startReq));
         yield return req.SendWebRequest();
@@ -44,6 +44,7 @@ public class BackendClient : MonoBehaviour
 
     private IEnumerator SendPatientMessage(string message)
     {
+        yield return BackendConfig.Load();
         var msgReq = new MessageRequest { message = message };
         using var req = Post("/patient/message", JsonUtility.ToJson(msgReq));
         yield return req.SendWebRequest();
@@ -59,7 +60,7 @@ public class BackendClient : MonoBehaviour
 
     private UnityWebRequest Post(string path, string json)
     {
-        var req = new UnityWebRequest(BaseUrl + path, "POST");
+        var req = new UnityWebRequest(BackendConfig.BackendUrl + path, "POST");
         byte[] bodyRaw = Encoding.UTF8.GetBytes(json);
         req.uploadHandler = new UploadHandlerRaw(bodyRaw);
         req.downloadHandler = new DownloadHandlerBuffer();
